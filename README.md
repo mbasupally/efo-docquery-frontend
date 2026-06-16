@@ -58,26 +58,3 @@ NEXT_PUBLIC_API_KEY=DEMO
 | `NEXT_PUBLIC_API_KEY` | API authentication key | DEMO |
 
 ## 📂 Project Structure
-
-```
-efo-docquery-frontend/
-├── src/
-│   ├── app/
-│   │   ├── layout.tsx          # Root layout with Toaster
-│   │   ├── page.tsx            # Main page component
-│   │   └── globals.css         # Global styles
-│   ├── components/
-│   │   ├── DocumentList.tsx    # Document list with actions
-│   │   ├── DocumentForm.tsx    # Create/edit form
-│   │   ├── SearchBar.tsx       # Search input
-│   │   └── HealthStatus.tsx    # Backend health indicator
-│   ├── lib/
-│   │   └── api.ts              # API client with type definitions
-│   └── types/
-├── public/                      # Static assets
-├── package.json
-├── tsconfig.json
-├── tailwind.config.js
-├── next.config.js
-└── README.md
-```
