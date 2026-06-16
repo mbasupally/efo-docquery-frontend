@@ -1,0 +1,16 @@
+@echo off
+REM ==============================
+REM Start NPM Development Environment
+REM ==============================
+
+
+
+REM --- Optional: Add custom paths ---
+REM set PATH=C:\Users\mbasupally.ctr\Documents\Mahi\node-v22.17.0-win-x64;C:\Program Files\Python311;%PATH%
+
+REM --- Start development server ---
+echo Starting development server...
+call npm run dev
+
+REM --- Keep console open after run ---
+pause

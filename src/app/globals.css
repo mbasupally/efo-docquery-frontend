@@ -1,0 +1,31 @@
+/* Import FEC stylesheets */
+@import url('/docquery/css/custom.css');
+@import url('/docquery/css/data-landing.css');
+@import url('/docquery/css/base.css');
+@import url('/docquery/css/base-c100cd6fdc.css');
+@import url('/docquery/css/entity.css');
+
+/* Additional global styles can go here */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.skip-nav {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-nav:focus {
+  position: static;
+  width: auto;
+  height: auto;
+}

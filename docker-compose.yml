@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  # Backend API
+  backend:
+    build: ../efo-docquery-backend
+    container_name: efo-docquery-api
+    ports:
+      - "5000:5000"
+    environment:
+      - ORACLE_USER=${ORACLE_USER}
+      - ORACLE_PASSWORD=${ORACLE_PASSWORD}
+      - ORACLE_DSN=${ORACLE_DSN}
+      - ORACLE_ENCODING=UTF-8
+      - FLASK_ENV=production
+      - FLASK_DEBUG=False
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
+      - API_KEY_DEMO=${API_KEY_DEMO:-DEMO}
+      - RATE_LIMIT_REQUESTS=100
+      - RATE_LIMIT_WINDOW=3600
+    restart: unless-stopped
+    networks:
+      - efo-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Frontend
+  frontend:
+    build: .
+    container_name: efo-docquery-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:5000/api/v1
+      - NEXT_PUBLIC_API_KEY=${API_KEY_DEMO:-DEMO}
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - efo-network
+
+networks:
+  efo-network:
+    driver: bridge
