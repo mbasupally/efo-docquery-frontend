@@ -2,7 +2,7 @@
 
 A modern Next.js frontend for the EFO DocQuery document management system, featuring a clean UI built with React, TypeScript, and Tailwind CSS.
 
-## 🎯 Features
+## Features
 
 - ✅ **Document Management** - Create, read, update, and delete documents
 - ✅ **Real-time Search** - Search documents by title and content

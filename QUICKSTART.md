@@ -1,6 +1,5 @@
 # Quick Start Guide - EFO DocQuery Frontend
 
-## 🚀 Get Running in 3 Minutes
 
 ### Step 1: Prerequisites
 
